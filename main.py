@@ -11,12 +11,15 @@ Winner: angle 1. The escalating bargain — exercise, emails, forgiveness — is
 import os
 from pathlib import Path
 
+# Final line; exercise, emails, forgiveness is the escalating bargain.
 ENTRY = "Five more minutes and I'll become a person who exercises, answers emails, and forgives you — deal?"
 
 
 def main() -> None:
     assert 1 <= len(ENTRY) <= 160, "entry must be 1-160 characters"
     assert "\n" not in ENTRY, "entry must be one line"
+    # Revised after running it: the bargain must end as a question.
+    assert ENTRY.endswith("deal?"), "entry must end with the bargain"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
